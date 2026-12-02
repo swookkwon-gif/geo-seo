@@ -76,11 +76,15 @@ IBM 데이터 마이닝 연구진(Hermiz & Manganaris)이 1999년 *DB2 Magazine*
 
 ## 3. 왜 월마트 사례로 오인되었고, 월마트는 실제로 무엇을 찾았나
 
-월마트는 자사 매장의 데이터 분석으로 맥주와 기저귀를 나란히 진열했다는 일화가 **자사에서 일어난 일이 아니라는 공식 입장**을 일관되게 밝혀 왔다[^2]. 실제 매장 운영과 주류 진열 규제상 기저귀 진열대 옆에 맥주를 합배치하는 전략을 실행한 적도 없다.
+'맥주와 기저귀' 일화가 월마트에서 일어난 일인 양 널리 퍼졌지만, 월마트가 별도 보도자료로 성명을 냈다기보다는 **1990년대 후반~2000년대 데이터 마이닝 1차 추적 문헌과 월마트 애널리틱스 관계자들의 해명**을 통해 자사 연구가 아니었음이 규명되었다[^1][^11][^12]. 1998년 4월 *포브스(Forbes)*는 「기저귀-맥주 증후군(Diaper-beer syndrome)」 기사에서 이 일화를 데이터 웨어하우징 업계의 민담으로 규정하며 다음과 같이 짚었다[^11].
+
+> *"The legend has only a shred of truth in it."* (그 전설에는 진실이 한 조각만 섞여 있을 뿐이다.)[^11]
+
+이어 2002년 *DSSResources.com*의 댄 파워 교수와 2006년 *더 레지스터(The Register)*의 마크 화이트혼(Mark Whitehorn)이 원출처를 NCR/테라데이타의 오스코 드러그 프로젝트로 특정했고[^1][^12], 월마트 애널리틱스 부문 관계자들 역시 해당 연구가 월마트에서 수행된 것이 아님을 밝혀 왔다[^13].
 
 혼동이 벌어진 이유는 1990년대 후반 **테라데이타와 IBM 등의 마케팅 메시지**에서 찾을 수 있다[^1]. 벤더들이 자사 데이터 웨어하우징 솔루션을 홍보하면서 오스코 드러그의 분석 사례를 자주 인용했는데, 당시 테라데이타의 가장 대표적인 초대형 고객사이자 POS 데이터 혁신의 아이콘이 바로 **월마트**였다. 강연자와 언론이 '테라데이타의 분석 사례(오스코 드러그)'와 '테라데이타의 최대 고객사(월마트)'를 한 덩어리로 기억하면서 '월마트의 맥주와 기저귀'라는 이름으로 굳어진 것이다.
 
-참고로 월마트가 방대한 POS 데이터 분석을 통해 실제로 이색적인 연관 수요를 포착하고 매장 재고 배치에 반영한 공식 사례는 **허리케인 예보 시점의 수요 예측**이다. 태풍 상륙 직전 손전등이나 생수뿐 아니라 **딸기맛 팝타르트(Strawberry Pop-Tarts)** 판매량이 평소보다 약 7배 급증하며 맥주 역시 상위 품목에 오른다는 사실을 확인해 입구 매대에 사전 배치한 일화는 월마트 CIO 인터뷰와 뉴욕타임스 등을 통해 공식 확인된 바 있다[^2].
+참고로 월마트가 방대한 POS 데이터 분석을 통해 실제로 이색적인 연관 수요를 포착하고 매장 재고 배치에 반영한 공식 사례는 **2004년 허리케인 예보 시점의 수요 예측**이다. 당시 월마트 최고정보책임자(CIO) **린다 딜먼(Linda Dillman)**은 허리케인 프랜시스(Frances) 상륙을 앞두고 직전 허리케인 찰리(Charley) 당시 POS 데이터를 분석하도록 지시했다. 그 결과 손전등이나 생수뿐 아니라 **딸기맛 팝타르트(Strawberry Pop-Tarts)** 판매량이 평소보다 약 7배 급증하며 맥주 역시 상위 품목에 오른다는 사실을 확인해 폭풍 경로 매장에 사전 배치했고, 이 실화는 2004년 11월 *뉴욕타임스(The New York Times)* 특집 기사(Constance L. Hays, *"What Wal-Mart Knows About Customers' Habits"*)를 통해 공식 보도되었다[^2][^14].
 
 ---
 
@@ -110,19 +114,49 @@ IBM 데이터 마이닝 연구진(Hermiz & Manganaris)이 1999년 *DB2 Magazine*
 
 ---
 
-## 6. 데이터 분석 관점에서의 교훈
+## 6. 보론 전문 번역: 「맥주와 기저귀: 허위 상관관계에 대하여」 (Davide Barbieri, 2023)
 
-'맥주와 기저귀' 팩트체크가 실무 의사결정권자에게 남기는 교훈은 명쾌하다.
+'맥주와 기저귀' 일화가 사실인지 도시전설인지를 넘어, **인과성이 불분명하거나 겉보기에 기이한 상관관계(Spurious Correlation)를 과학과 비즈니스에서 어떻게 다뤄야 하는지**를 통찰력 있게 짚은 다비데 바르비에리(Davide Barbieri)의 LinkedIn 기고문(*"Beers and diapers: on spurious correlations"*, 2023년 1월 20일) 전문을 한국어로 번역해 덧붙인다[^15].
+
+> **원문 출처:** Davide Barbieri, *"Beers and diapers: on spurious correlations"*, LinkedIn Pulse (2023.01.20). [영문 원문 링크](https://www.linkedin.com/pulse/beers-diapers-spurious-correlations-davide-barbieri/)
+
+### [전문 번역]
+
+데이터 마이닝(대규모 기업 데이터베이스 분석)의 기원은 소매 유통 분야에서 찾을 수 있다고들 흔히 말합니다. 한 대형 슈퍼마켓 체인이 외부 컨설턴트에게 어떤 상품들이 가장 자주 함께 팔리는지(기술적으로는 이를 **장바구니 분석, basket analysis**이라 부릅니다) 조사해 달라고 의뢰했습니다. 결과는 꽤 놀라웠는데, 슈퍼마켓에서 가장 밀접하게 연관되어 팔리는 상품이 맥주와 기저귀로 나타났기 때문입니다. 보통은 드레스 셔츠와 넥타이 같은 조합을 예상하겠지만, 맥주와 기저귀가 같은 장바구니에 담기리라고는 누구도 기대하지 않았습니다. 이 이야기가 실화인지 아니면 일종의 도시전설형 데이터 마이닝 신화인지는 아직 알 수 없지만, 그 여부는 중요하지 않습니다. 아래에서 보게 되겠지만, 현실에서는 이보다 훨씬 더 기이한 연관성도 얼마든지 발견될 수 있기 때문입니다.
+
+그렇다면 왜 우리가 장바구니 분석에 관심을 가져야 할까요? 실제로 몇 가지 타당한 이유가 있습니다. 어떤 상품들이 가장 자주 함께 팔리는지 파악하면 영업 담당자가 고객의 행동과 구매 패턴을 이해하는 데 도움이 됩니다. 이러한 정보는 소매업체가 궁극적으로 교차 판매(cross-selling)나 상향 판매(up-selling) 전략을 채택해 매출을 높이는 데 기여할 수 있습니다. 예를 들어 패스트푸드점은 햄버거를 사는 고객에게 감자튀김을 더 저렴하게 팔 수 있습니다. 하지만 감자튀김과 버거의 연관성은 너무나 자명해서 업계 사람이라면 누구나 아는 사실입니다. 반면 맥주와 기저귀의 관계처럼 반직관적인 연관성은 — 실행 가능하다면(actionable) — 훨씬 더 유용하며 경쟁 우위를 확보하는 지렛대로 활용될 수 있습니다.
+
+데이터 마이닝의 유용성은 명백한 사실을 확인하는 데 있는 것이 아니라, 예상치 못한 것을 발견하는 데 있다고 말할 수 있습니다. 억만장자 아리스토텔레스 오나시스(Aristotle Onassis)는 성공 비결을 묻는 질문에 '아무도 모르는 무언가를 아는 것'이라고 답하곤 했습니다. 여기에 저는 '아직은(yet)'이라는 말을 덧붙이고 싶습니다. 특히 그 선지식(foreknowledge)을 실행에 옮기기로 결심한다면 조만간 모두가 그것을 알게 될 것이기 때문입니다. 모든 비밀이 그러하기에 우리가 비밀번호를 주기적으로 바꿔야 하는 것이기도 합니다. 어쨌든 남보다 먼저 무언가를 아는 것은 스포츠, 의학, 패션, 국방 등 어떤 분야에서든 한동안 우위를 점하게 해 줍니다. 여기서 굳이 분석할 필요도 없는 명백한 이유들 때문입니다.
+
+이 일화에서 맥주와 기저귀 사이의 반직관적 연관성이 발견되자마자, 누군가는 즉시 그에 대한 설명, 즉 인과관계를 찾으려 들었습니다. 이야기를 전해 들은 사람들 역시 마찬가지였습니다. 일부는 파트너의 심부름으로 기저귀를 사러 매장에 온 남성들이 맥주도 함께 샀을 것이라고 추측했습니다. 하지만 굳이 설명을 찾아내는 것이 중요할까요? 필요한 것이 오직 예측(prediction), 즉 아직 알지 못하는 바를 추론하는 것뿐이라면 짧은 답은 '아니오'입니다. 전통적으로 데이터 마이닝의 주된 응용 분야였던 마케팅이 전형적으로 그렇습니다. 반면 과학에서는 패턴을 찾는 데서 그치지 않고 그 패턴에 대한 설명까지 찾고자 합니다. 참고로 이 지점은 2008~2009년 당시 *와이어드(Wired)* 편집장이었던 크리스 앤더슨(Chris Anderson)과 뉴욕시립대 철학과 교수 마시모 피글리우치(Massimo Pigliucci) 사이에서 벌어진 핵심 논쟁 주제이기도 했습니다[^16][^17].
+
+예측만을 목적으로 할 때 설명이 전혀 쓸모가 없는지에 대해서는 여전히 논쟁의 여지가 있습니다. 제 생각에는 단기적으로 그 설명을 꼭 알 필요는 없더라도, 단순히 제품이나 아이디어를 홍보하는 것이 목표인 경우라 할지라도 설명(원인)이 실재하는지 여부는 중요합니다. 상관관계(연관의 정도)가 우연(casual)이 아니라 인과적(causal)일수록 일반화가 더 잘 이루어지며, 아직 관측되지 않은 데이터에 대해서도 좋은 예측을 가능하게 한다고 가정할 수 있기 때문입니다. 예컨대 인간 활동과 기후 변화 사이에 인과관계가 있음을 안다면, 평균 기온 추세를 더 정확하게 예측할 수 있습니다. 인간 활동의 증가는 전 세계 기온을 높일 것이고, 그 감소는 기온을 낮출 것입니다. 반대로 상관관계가 비인과적, 즉 **허위 상관(spurious)**이라면 어떨까요? 기후 변화가 태양 활동 같은 다른 원인에 연결되어 있다면, 인간 활동의 변화는 기온 추세를 바꾸는 데 기여하지 못할 것입니다.
+
+맥주와 기저귀 외에도 상관관계가 매우 강하지만 예측 변수와 결과 변수 사이에 인과관계가 없어 보이는 사례는 많습니다. 타일러 비겐(Tyler Vigen)의 웹사이트([tylervigen.com](https://tylervigen.com))에서 좋은 예시들을 찾아볼 수 있습니다. 해당 차트에서 볼 수 있듯, 미국의 과학·우주·기술 분야 예산 지출액을 미리 알면 매년 교수형·교살·질식으로 인한 자살 건수를 정확하게 추정할 수 있습니다. 적어도 관측된 데이터 범위 내인 1999년부터 2009년 사이에서는 그렇습니다. 두 변수(예산 규모와 자살 건수) 사이에 합리적인 인과관계를 찾을 수 없으므로, 이 모형은 2009년 이후에는 좋은 예측을 내놓지 못할 것이라고 추정할 수 있습니다. 그래서 통계학자들은 허위 상관에 의존하지 않으려 하며 흔히 **"상관관계는 인과관계가 아니다(Correlation is not causation)"**라는 격언을 인용합니다. 적어도 그 상관관계가 처음 발견된 시점에서는 말입니다.
+
+실제로 과학사를 돌이켜보면, 처음에는 허위 상관으로 여겨졌던 것에 기반한 정확한 예측이 훗날 인과관계로 인정받은 사례가 많습니다. 유명한 예 중 하나가 1853~1856년 크림 전쟁 당시 복무한 영국의 간호사 **플로렌스 나이팅게일(Florence Nightingale)**입니다. 그녀는 열정적인 데이터 분석가였고, 대부분 군인이었던 환자들에 관한 방대한 데이터를 종이에 기록해 수집했습니다. 그 결과 군인 중 전투 부상으로 사망하는 비율은 작은 반면, 당시 '발효성 질환(zymotic diseases)'이라 불리던 병으로 사망하는 비율이 매우 높다는 사실을 발견했습니다. 나이팅게일은 의사가 아니었고 미생물학 역시 걸음마 단계였습니다. 그녀의 유명한 데이터 시각화 자료('동방 군대의 사망 원인', 1858)를 보면 오늘날 우리가 세균 감염이라 부르는 파란색 영역이 가장 크며, 크림 전쟁 사상자의 최대 비중을 차지했음을 분명히 볼 수 있습니다. 나이팅게일은 또한 야전 병원 천막을 열어 공기가 통하게 하면 그러한 사망자가 줄어든다는 사실을 깨달았습니다. 그녀는 그 이유를 설명할 수는 없었지만, 생명을 구하기 위해 간호 현장에 그 정보를 적용하기로 결단했습니다. 몇 년 뒤 과학자들은 이에 대한 적절한 설명을 찾아냈습니다.
+
+헝가리의 의사 **이그나츠 제멜바이스(Ignac Semmelweis)** 역시 비슷한 상황에 놓여 있었습니다. 그는 오스트리아-헝가리 제국의 수도 빈에 있는 병원에서 근무했습니다. 그곳에서는 적어도 1823년 이후 산욕열(puerperal fever) 사망률이 급격히 치솟았습니다. 공교롭게도 그해 산부인과 병동 근처에 새로운 해부병리학과가 문을 열었습니다. 아무도 그 상관관계를 보지 못했지만, 제멜바이스는 1862년 **손을 씻는 것**만으로 산욕열 사망자 수를 극적으로 줄일 수 있다는 사실을 깨달았습니다. 물론 열(fever) 자체가 원인은 아니며 실제 사망 원인은 세균 감염이었지만, 제멜바이스의 동료 대부분은 그가 발견한 상관관계를 그저 허위 상관이라고 여겼습니다. 2020년 코로나19 팬데믹 초기, 아직 효과적인 치료제도 백신도 없던 시절에 '창문을 열어 환기하기'와 '손 씻기'는 감염 확산을 막기 위한 가장 보편적인 두 가지 권고 사항이 되었습니다. 그해 구글 역시 기념 로고(Google Doodle)를 통해 감염병 예방에 기여한 이 헝가리 의사와 손 씻기의 중요성을 기렸습니다. 이러한 실천은 세균과 바이러스 모두에 효과적입니다.
+
+지리적 발견과 장거리 항해 시대에 선원들의 목숨을 위협하던 **괴혈병(scurvy)**에서도 비슷한 일이 일어났습니다. 오늘날 우리는 그것이 비타민 C 결핍 때문임을 압니다. 일부 선원들은 감귤류 과일 주스가 괴혈병을 예방하고 심지어 치료까지 할 수 있음을 깨달았지만, 비타민 C와 그것이 건강에 미치는 영향은 20세기에 들어서야 발견되었기에 그 이유까지는 알지 못했습니다. 당시 사람들은 그토록 쇠약하게 만들고 종종 치명적인 질병이 단순히 신선한 오렌지 주스만으로 치료될 수 있다는 사실을 좀처럼 믿지 못했습니다. 특히 의사들은 약리학적 접근 없이는 괴혈병을 치료할 수 없다고 여겼기 때문에 선원들의 경험적 지식을 반대한 것으로 보입니다[^18].
+
+핵심 결론은 분명합니다. **지금 당장은 아무리 기이해 보이는 상관관계라 할지라도, 오늘 설명할 수 없는 무언가가 조만간 문제의 주된 원인이나 해법으로 인정받을 가능성을 배제할 수는 없다는 것입니다.**
+
+---
+
+## 7. 데이터 분석 관점에서의 교훈
+
+'맥주와 기저귀' 팩트체크와 허위 상관 논의를 종합하면 실무 의사결정권자에게 남는 교훈은 두 가지로 압축된다.
 
 1. **상관관계와 스토리텔링의 분리:** 데이터 마이닝은 **"무엇(What)"**이 함께 나타나는지를 보여줄 뿐, **"왜(Why)"** 그런 일이 일어나는지까지 증명하지 않는다. 영수증 데이터 위에 그럴듯한 서사를 얹는 순간, 검증되지 않은 추론이 조직의 의사결정을 지배할 수 있다.
-2. **관측된 패턴과 실행 개입의 구분:** 과거 데이터에서 두 변수의 동시 발생을 발견했다는 사실과, 물리적 개입(진열대 이동 등)을 가했을 때 실제 증분 매출(Incrementality)이 발생한다는 사실은 전혀 별개의 검증 영역이다.
+2. **회의론과 실험적 개방성의 균형:** 검증되지 않은 상관관계를 곧바로 인과관계로 비약해서는 안 되지만, 나이팅게일·제멜바이스·괴혈병 사례가 보여주듯 설명이 아직 부재한 패턴이라 하더라도 통제된 실험을 통해 실제 개입 효과를 검증해 볼 가치는 열어 두어야 한다.
 
 ---
 
 ## 참고 자료 및 검증 출처
 
 [^1]: Daniel J. Power, *"Knowledge-driven DSS and Data Mining: What is the 'true story' about using data mining to identify a relation between sales of beer and diapers?"*, DSSResources.com (2002.11.10). [원문 아카이브 링크](http://dssresources.com/newsletters/66.php) · [학술 미러 PDF](https://www.dsc.ufcg.edu.br/~garcia/cursos/SAD/Notas/DtaMining.pdf)
-[^2]: Business Intelligence and Analytics 교재 아카이브 및 월마트 공식 입장·허리케인 팝타르트 사례 정리. [PDF 참고 자료](https://calidadsinlagrimas.com/wp-content/uploads/2025/04/Business-Intelligence-and-Analytics-PDFDrive-_compressed.pdf)
+[^2]: Business Intelligence and Analytics 교재 아카이브. [PDF 참고 자료](https://calidadsinlagrimas.com/wp-content/uploads/2025/04/Business-Intelligence-and-Analytics-PDFDrive-_compressed.pdf)
 [^3]: Tom Fawcett, *"Origin of 'diapers and beer'"*, KDnuggets News 00:13, item 23 (2000.06.14). [원문 링크](https://www.kdnuggets.com/news/2000/n13/23i.html)
 [^4]: Ronny Kohavi, *"Origin of 'diapers and beer'"*, KDnuggets News 00:14, item 8 (2000.07.06) 및 ICML 1998 강연 슬라이드(Slide 21). [원문 링크](https://www.kdnuggets.com/news/2000/n14/8i.html) · [강연 슬라이드 PDF](http://robotics.stanford.edu/~ronnyk/chasm.pdf)
 [^5]: Sergey Brin, Rajeev Motwani, Jeffrey D. Ullman, & Shalom Tsur, *"Dynamic Itemset Counting and Implication Rules for Market Basket Data"*, Proceedings of the 1997 ACM SIGMOD International Conference on Management of Data, Vol. 26, Issue 2 (June 1997), p. 255, Footnote 1.
@@ -131,3 +165,11 @@ IBM 데이터 마이닝 연구진(Hermiz & Manganaris)이 1999년 *DB2 Magazine*
 [^8]: Greenvelope, *"How to Throw a Diaper Party in 7 Easy Steps"* ([링크](https://www.greenvelope.com/blog/diaper-party/)) 및 Gleeday, *"Diaper Party for Dad"* ([링크](https://www.gleeday.com/blog/baby-showers-and-gender-reveals/diaper-party)).
 [^9]: TDWI, *"Beer and Diapers: The Impossible Correlation"* (2016.11.15) — 마크 매드슨(Mark Madsen) 인터뷰. [원문 링크](https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx)
 [^10]: Mark Madsen (Third Nature, Inc.), *"Beer, diapers and correlation: A tale of ambiguity"*, TDWI Boston Conference 발표 자료 (2017). [발표 슬라이드 PDF](https://download.1105media.com/tdwi/Remote-assets/Events/2017/Boston/MarkMadsen_Beer-and-Diapers.pdf)
+[^11]: Forbes (1998.04.06), *"Diaper-beer syndrome"*. [원문 링크](https://www.forbes.com/forbes/1998/0406/6107128a.html)
+[^12]: Mark Whitehorn, *"The parable of the beer and diapers"*, The Register (2006.08.15). [원문 링크](https://www.theregister.com/software/2006/08/15/the-parable-of-the-beer-and-diapers/)
+[^13]: Shweta Bhoyar, *"Beer and Diapers: The Impossible Correlation"*, Medium — 월마트 애널리틱스 관계자의 해명 및 오스코 드러그 기원 정리. [원문 링크](https://medium.com/@shwetabhoyar04/beer-and-diapers-the-impossible-correlation-901e3522d50e)
+[^14]: Constance L. Hays, *"What Wal-Mart Knows About Customers' Habits"*, The New York Times (2004.11.14). [원문 링크](https://www.nytimes.com/2004/11/14/business/yourmoney/what-walmart-knows-about-customers-habits.html)
+[^15]: Davide Barbieri, *"Beers and diapers: on spurious correlations"*, LinkedIn Pulse (2023.01.20). [영문 원문 링크](https://www.linkedin.com/pulse/beers-diapers-spurious-correlations-davide-barbieri/)
+[^16]: Chris Anderson, *"The End of Theory: The Data Deluge Makes the Scientific Method Obsolete"*, Wired (2008.06.23).
+[^17]: Massimo Pigliucci, *"The end of theory in science?"*, EMBO Reports, 2009 Jun; 10(6):534.
+[^18]: J. H. Baron, *"Sailors' scurvy before and after James Lind - a reassessment"*, Nutrition Reviews, 2009 Jun; 67(6):315–332.
