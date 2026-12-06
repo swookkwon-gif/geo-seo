@@ -3,15 +3,17 @@ title: "'월마트의 맥주와 기저귀' 신화는 사실일까?"
 description: "‘월마트의 맥주와 기저귀’ 일화의 출처를 1992년 오스코 드러그와 테라데이타의 프로젝트, DSSResources·KDnuggets·TDWI의 검증 기록에서 찾아봤다."
 category: "research"
 publishedAt: "2026-12-02"
-tags: ["팩트체크", "맥주와기저귀", "장바구니분석", "데이터마이닝", "상관관계", "인과관계", "오스코드러그"]
+tags: ["팩트체크", "맥주와 기저귀", "장바구니분석", "데이터마이닝", "상관관계", "인과관계"]
 featured: false
 draft: false
 tldr: "1992년 평일 오후 5~7시, 맥주와 기저귀가 함께 팔리는 패턴을 발견한 곳은 월마트가 아니라 미국 드러그스토어 체인 오스코 드러그였다. 오스코는 두 상품을 나란히 진열하지 않았다. 구매자가 퇴근길에 기저귀를 사러 나온 아빠였는지는 영수증으로 알 수 없다."
 keyTakeaways:
-  - "1992년 테라데이타의 토마스 블리시옥 팀은 오스코 드러그 25개 매장의 POS 영수증 약 120만 건을 분석했다. 실제 SQL 쿼리를 실행한 연구원은 K. 히스였다."
-  - "블리시옥과 당시 테라데이타 관계자들의 증언에 따르면, 오스코 경영진은 맥주와 기저귀를 나란히 옮겨 놓지 않았다."
-  - "월마트 애널리틱스 관계자들은 자사 사례가 아니라고 밝혔다. 월마트가 실제로 찾아낸 수요 패턴은 허리케인을 앞두고 딸기맛 팝타르트 판매량이 평소의 약 7배로 뛴 일이었다."
-  - "다른 소매업체는 유통 전문지 기사를 보고 맥주를 기저귀 옆에 진열했다. 이후 이 업체의 판매 데이터에서 두 상품의 상관계수가 0.95로 나타났다."
+  - "1992년 테라데이타는 미국 중서부 드러그스토어 체인 오스코 드러그 25개 매장의 POS 영수증 약 120만 건을 분석해 평일 오후 5~7시 사이 맥주와 기저귀의 동시 구매 패턴을 발견했다."
+  - "그러나 오스코 드러그가 맥주와 기저귀를 나란히 진열하거나 교차 판매를 실행하지는 않았다."
+  - "테라데이타 프로젝트 책임자와 내부 연구원들의 증언 및 업계 추적 검증에 따르면, 이 사례는 월마트가 아니라 오스코 드러그에서 나온 것이다."
+  - "후속 검증에서 다른 식료품·드러그스토어 체인들을 분석한 결과, 업태와 매장에 따라 상관관계가 전혀 없거나 매우 약하게 나타나는 등 일관된 패턴은 확인되지 않았다."
+  - "다만 1997년 한 소매업체는 유통 전문지(Chain Store Age) 기사를 믿고 전 매장에서 맥주를 기저귀 옆에 진열한 결과 상관계수가 0.95로 치솟으며 스스로 가설의 근거 데이터를 만들어낸 사례가 보고됐다."
+
 faq:
   - question: "'맥주와 기저귀' 이야기에서 어디까지가 사실인가요?"
     answer: "1992년 오스코 드러그의 POS 영수증에서 오후 5~7시에 맥주와 기저귀가 함께 팔리는 패턴이 관측됐습니다. 월마트가 두 상품을 나란히 놓아 매출을 크게 늘렸다는 이야기와 구매자가 ‘퇴근길 젊은 아빠’였다는 설명은 나중에 붙었습니다."
@@ -67,17 +69,17 @@ IBM 데이터 마이닝 연구진 허미즈와 망가나리스(Hermiz & Manganar
 
 ## 월마트가 찾아낸 것은 딸기맛 팝타르트였다
 
-월마트가 별도의 보도자료로 부인한 것은 아니다. 1990년대 후반부터 2000년대까지 나온 추적 기사와 문헌, 월마트 애널리틱스 관계자들의 설명을 통해 월마트에서 수행한 연구가 아니었음이 확인됐다[^1][^11][^12][^13].
+월마트가 공식 보도자료로 부인한 기록은 없다. 대신 1990년대 후반부터 2000년대까지 나온 추적 기사와 테라데이타 내부 관계자 증언을 통해, 해당 연구의 실제 대상이 월마트가 아닌 오스코 드러그였음이 확인됐다[^1][^3][^4][^11][^12].
 
 1998년 4월 *포브스(Forbes)*는 「기저귀-맥주 증후군(Diaper-beer syndrome)」에서 이 이야기를 데이터 웨어하우징 업계의 민담으로 다뤘다[^11].
 
 > "The legend has only a shred of truth in it." (그 전설에는 진실이 한 조각만 섞여 있을 뿐이다.)[^11]
 
-2002년에는 *DSSResources.com*의 파워 교수가, 2006년에는 *더 레지스터(The Register)*의 마크 화이트혼(Mark Whitehorn)이 출처를 NCR/테라데이타의 오스코 드러그 프로젝트로 짚었다[^1][^12]. 월마트 애널리틱스 관계자들도 해당 연구가 월마트에서 이뤄지지 않았다고 밝혔다[^13].
+2002년에는 *DSSResources.com*의 파워 교수가, 2006년에는 *더 레지스터(The Register)*의 마크 화이트혼(Mark Whitehorn)이 출처를 NCR/테라데이타의 오스코 드러그 프로젝트로 짚었다[^1][^12].
 
 두 회사의 이름이 뒤섞인 배경에는 1990년대 후반 테라데이타와 IBM 등의 마케팅이 있었다. 이들 업체는 데이터 웨어하우징 제품을 홍보할 때 오스코 드러그 사례를 자주 인용했다. 당시 테라데이타의 대표적인 초대형 고객이자 POS 데이터 혁신의 상징은 월마트였다. 강연과 보도에서 둘이 함께 언급되면서 오스코에서 나온 이야기에 월마트 이름이 붙었다[^1].
 
-월마트가 POS 데이터에서 뜻밖의 수요를 찾아 재고 배치에 반영한 사례는 따로 있다. 2004년 허리케인 프랜시스(Frances)의 상륙을 앞두고 최고정보책임자(CIO) 린다 딜먼(Linda Dillman)은 직전 허리케인 찰리(Charley) 때의 판매 기록을 살펴보라고 지시했다. 손전등과 생수만 팔린 게 아니었다. 딸기맛 팝타르트(Strawberry Pop-Tarts) 판매량은 평소의 약 7배로 뛰었고 맥주도 판매 상위 품목에 올랐다. 월마트는 폭풍 경로에 있는 매장에 이들 상품을 미리 배치했다. 콘스턴스 L. 헤이스(Constance L. Hays)가 2004년 11월 *뉴욕타임스(The New York Times)* 특집 기사 *"What Wal-Mart Knows About Customers' Habits"*에서 보도한 내용이다[^2][^14].
+월마트가 POS 데이터에서 뜻밖의 수요를 찾아 재고 배치에 반영한 사례는 따로 있다. 2004년 허리케인 프랜시스(Frances)의 상륙을 앞두고 최고정보책임자(CIO) 린다 딜먼(Linda Dillman)은 직전 허리케인 찰리(Charley) 때의 판매 기록을 살펴보라고 지시했다. 손전등과 생수만 팔린 게 아니었다. 딸기맛 팝타르트(Strawberry Pop-Tarts) 판매량은 평소의 약 7배로 뛰었고 맥주도 판매 상위 품목에 올랐다. 월마트는 폭풍 경로에 있는 매장에 이들 상품을 미리 배치했다. 콘스턴스 L. 헤이스(Constance L. Hays)가 2004년 11월 *뉴욕타임스(The New York Times)* 특집 기사 *"What Wal-Mart Knows About Customers' Habits"*에서 보도한 내용이다[^2][^13].
 
 ## ‘디아퍼 파티’로 설명할 수 있을까
 
@@ -103,7 +105,7 @@ IBM 데이터 마이닝 연구진 허미즈와 망가나리스(Hermiz & Manganar
 
 ## 다비데 바르비에리의 「맥주와 기저귀: 허위 상관관계에 대하여」
 
-다비데 바르비에리(Davide Barbieri)는 이 일화에서 출발해 원인을 알 수 없는 상관관계를 비즈니스와 과학이 어떻게 다루는지 살폈다. 2023년 1월 20일 LinkedIn 기고문 *"Beers and diapers: on spurious correlations"*의 전문을 옮겼다[^15].
+다비데 바르비에리(Davide Barbieri)는 이 일화에서 출발해 원인을 알 수 없는 상관관계를 비즈니스와 과학이 어떻게 다루는지 살폈다. 2023년 1월 20일 LinkedIn 기고문 *"Beers and diapers: on spurious correlations"*의 전문을 옮겼다[^14].
 
 > 원문 출처: Davide Barbieri, *"Beers and diapers: on spurious correlations"*, LinkedIn Pulse (2023.01.20). [영문 원문 링크](https://www.linkedin.com/pulse/beers-diapers-spurious-correlations-davide-barbieri/)
 
@@ -115,7 +117,7 @@ IBM 데이터 마이닝 연구진 허미즈와 망가나리스(Hermiz & Manganar
 
 데이터 마이닝의 가치는 뻔한 사실을 확인하는 데 있는 게 아니라 예상 밖의 사실을 찾아내는 데 있습니다. 억만장자 아리스토텔레스 오나시스(Aristotle Onassis)는 성공 비결을 묻는 말에 ‘아무도 모르는 무언가를 아는 것’이라고 답하곤 했습니다. 저는 거기에 ‘아직은(yet)’이라는 말을 붙이고 싶습니다. 남보다 먼저 알아낸 사실을 행동에 옮기면 머지않아 모두가 알게 될 테니까요. 비밀이란 다 그렇습니다. 비밀번호를 주기적으로 바꾸는 것도 그 때문입니다. 스포츠든 의학이든 패션이든 국방이든, 남보다 먼저 알면 한동안 앞서갈 수 있습니다. 그 이유를 여기서 굳이 따로 분석할 필요는 없을 겁니다.
 
-맥주와 기저귀 사이에 뜻밖의 연관성이 발견되자 사람들은 곧바로 그 이유, 곧 인과관계를 찾기 시작했습니다. 나중에 이야기를 전해 들은 사람들도 마찬가지였습니다. 파트너의 심부름으로 기저귀를 사러 온 남성들이 맥주도 함께 샀을 거라고 추측하는 사람도 있었습니다. 그런데 꼭 이유를 알아야 할까요? 아직 모르는 것을 추론하는 일, 즉 예측(prediction)만 필요하다면 답은 ‘아니오’입니다. 전통적으로 데이터 마이닝의 주된 응용 분야였던 마케팅이 그런 경우입니다. 과학에서는 패턴을 발견하는 데 그치지 않고 왜 그런 패턴이 나타나는지도 설명하려 합니다. 2008~2009년 당시 *와이어드(Wired)* 편집장 크리스 앤더슨(Chris Anderson)과 뉴욕시립대 철학과 교수 마시모 피글리우치(Massimo Pigliucci) 사이에서 벌어진 논쟁의 핵심도 이 문제였습니다[^16][^17].
+맥주와 기저귀 사이에 뜻밖의 연관성이 발견되자 사람들은 곧바로 그 이유, 곧 인과관계를 찾기 시작했습니다. 나중에 이야기를 전해 들은 사람들도 마찬가지였습니다. 파트너의 심부름으로 기저귀를 사러 온 남성들이 맥주도 함께 샀을 거라고 추측하는 사람도 있었습니다. 그런데 꼭 이유를 알아야 할까요? 아직 모르는 것을 추론하는 일, 즉 예측(prediction)만 필요하다면 답은 ‘아니오’입니다. 전통적으로 데이터 마이닝의 주된 응용 분야였던 마케팅이 그런 경우입니다. 과학에서는 패턴을 발견하는 데 그치지 않고 왜 그런 패턴이 나타나는지도 설명하려 합니다. 2008~2009년 당시 *와이어드(Wired)* 편집장 크리스 앤더슨(Chris Anderson)과 뉴욕시립대 철학과 교수 마시모 피글리우치(Massimo Pigliucci) 사이에서 벌어진 논쟁의 핵심도 이 문제였습니다[^15][^16].
 
 예측만 한다고 해서 설명이 전혀 쓸모없는지는 여전히 논쟁거리입니다. 제 생각에는 당장 설명을 알아낼 필요가 없더라도, 또 목표가 제품이나 아이디어를 홍보하는 데 그치더라도 실제 원인이 있는지는 중요합니다. 우연히 함께 움직이는 관계(casual)보다 인과관계(causal)가 있을 때, 관측한 패턴을 다른 상황에 적용하거나 아직 보지 못한 데이터를 예측하기가 더 쉽다고 볼 수 있기 때문입니다. 예를 들어 인간 활동과 기후 변화 사이에 인과관계가 있다는 걸 알면 평균 기온 추세를 더 정확히 예측할 수 있습니다. 인간 활동이 늘면 지구 기온이 오르고, 줄면 기온이 내려갈 것입니다. 반대로 인과성이 없는 허위 상관(spurious)이라면 어떨까요? 기후 변화의 원인이 태양 활동처럼 다른 데 있다면, 인간 활동을 바꿔도 기온 추세는 달라지지 않을 것입니다.
 
@@ -125,7 +127,7 @@ IBM 데이터 마이닝 연구진 허미즈와 망가나리스(Hermiz & Manganar
 
 헝가리 의사 이그나츠 제멜바이스(Ignac Semmelweis)도 비슷한 상황에 놓였습니다. 그는 오스트리아-헝가리 제국의 수도 빈에 있는 병원에서 일했습니다. 그 병원에서는 적어도 1823년 이후 산욕열(puerperal fever) 사망률이 급격히 올랐습니다. 공교롭게도 그해 산부인과 병동 근처에 새 해부병리학과가 문을 열었습니다. 아무도 둘 사이의 관계를 알아보지 못했지만, 제멜바이스는 1862년 손을 씻는 것만으로 산욕열 사망자 수를 크게 줄일 수 있다는 사실을 깨달았습니다. 환자를 숨지게 한 것은 열(fever) 자체가 아니라 세균 감염이었습니다. 하지만 동료 대부분은 그가 발견한 관계를 허위 상관으로 여겼습니다. 아직 효과적인 치료제도 백신도 없던 2020년 코로나19 팬데믹 초기, ‘창문을 열어 환기하기’와 ‘손 씻기’는 감염 확산을 막기 위한 가장 보편적인 두 가지 권고가 됐습니다. 그해 구글은 기념 로고(Google Doodle)로 감염병 예방에 기여한 이 헝가리 의사와 손 씻기의 중요성을 기렸습니다. 이런 실천은 세균과 바이러스 모두에 효과가 있습니다.
 
-지리적 발견과 장거리 항해의 시대에 선원들의 목숨을 위협한 괴혈병(scurvy)도 비슷합니다. 지금은 비타민 C 결핍이 원인이라는 걸 압니다. 일부 선원들은 감귤류 과일 주스가 괴혈병을 예방할 뿐 아니라 치료도 한다는 사실을 경험으로 배웠습니다. 그러나 비타민 C와 그것이 건강에 미치는 영향은 20세기에 들어서야 밝혀졌으니 당시에는 이유를 알 수 없었습니다. 몸을 쇠약하게 만들고 때로는 죽음에까지 이르게 하는 병이 신선한 오렌지 주스만으로 낫는다는 말을 사람들은 좀처럼 믿지 않았습니다. 특히 의사들은 약리학적 접근 없이는 치료할 수 없다고 여겨 선원들이 경험으로 얻은 지식을 받아들이지 않은 것으로 보입니다[^18].
+지리적 발견과 장거리 항해의 시대에 선원들의 목숨을 위협한 괴혈병(scurvy)도 비슷합니다. 지금은 비타민 C 결핍이 원인이라는 걸 압니다. 일부 선원들은 감귤류 과일 주스가 괴혈병을 예방할 뿐 아니라 치료도 한다는 사실을 경험으로 배웠습니다. 그러나 비타민 C와 그것이 건강에 미치는 영향은 20세기에 들어서야 밝혀졌으니 당시에는 이유를 알 수 없었습니다. 몸을 쇠약하게 만들고 때로는 죽음에까지 이르게 하는 병이 신선한 오렌지 주스만으로 낫는다는 말을 사람들은 좀처럼 믿지 않았습니다. 특히 의사들은 약리학적 접근 없이는 치료할 수 없다고 여겨 선원들이 경험으로 얻은 지식을 받아들이지 않은 것으로 보입니다[^17].
 
 지금 아무리 기이해 보이는 상관관계라도 배제할 수는 없습니다. 오늘은 설명할 수 없는 무언가가 머지않아 문제의 주된 원인이나 해법으로 인정받을 수도 있습니다.
 
@@ -148,10 +150,9 @@ IBM 데이터 마이닝 연구진 허미즈와 망가나리스(Hermiz & Manganar
 [^9]: TDWI, *"Beer and Diapers: The Impossible Correlation"* (2016.11.15) — 마크 매드슨(Mark Madsen) 인터뷰. [원문 링크](https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx)
 [^10]: Mark Madsen (Third Nature, Inc.), *"Beer, diapers and correlation: A tale of ambiguity"*, TDWI Boston Conference 발표 자료 (2017). [발표 슬라이드 PDF](https://download.1105media.com/tdwi/Remote-assets/Events/2017/Boston/MarkMadsen_Beer-and-Diapers.pdf)
 [^11]: Forbes (1998.04.06), *"Diaper-beer syndrome"*. [원문 링크](https://www.forbes.com/forbes/1998/0406/6107128a.html)
-[^12]: Mark Whitehorn, *"The parable of the beer and diapers"*, The Register (2006.08.15). [원문 링크](https://www.theregister.com/software/2006/08/15/the-parable-of-the-beer-and-diapers/)
-[^13]: Shweta Bhoyar, *"Beer and Diapers: The Impossible Correlation"*, Medium — 월마트 애널리틱스 관계자의 해명 및 오스코 드러그 기원 정리. [원문 링크](https://medium.com/@shwetabhoyar04/beer-and-diapers-the-impossible-correlation-901e3522d50e)
-[^14]: Constance L. Hays, *"What Wal-Mart Knows About Customers' Habits"*, The New York Times (2004.11.14). [원문 링크](https://www.nytimes.com/2004/11/14/business/yourmoney/what-walmart-knows-about-customers-habits.html)
-[^15]: Davide Barbieri, *"Beers and diapers: on spurious correlations"*, LinkedIn Pulse (2023.01.20). [영문 원문 링크](https://www.linkedin.com/pulse/beers-diapers-spurious-correlations-davide-barbieri/)
-[^16]: Chris Anderson, *"The End of Theory: The Data Deluge Makes the Scientific Method Obsolete"*, Wired (2008.06.23).
-[^17]: Massimo Pigliucci, *"The end of theory in science?"*, EMBO Reports, 2009 Jun; 10(6):534.
-[^18]: J. H. Baron, *"Sailors' scurvy before and after James Lind - a reassessment"*, Nutrition Reviews, 2009 Jun; 67(6):315–332.
+[^12]: Mark Whitehorn, *"The parable of the beer and diapers"*, The Register (2006.08.15). [원문 링크](https://www.theregister.com/software/2006/08/15/the-parable-of-the-beer-and-diapers/963613)
+[^13]: Constance L. Hays, *"What Wal-Mart Knows About Customers' Habits"*, The New York Times (2004.11.14). [원문 링크](https://www.nytimes.com/2004/11/14/business/yourmoney/what-walmart-knows-about-customers-habits.html)
+[^14]: Davide Barbieri, *"Beers and diapers: on spurious correlations"*, LinkedIn Pulse (2023.01.20). [영문 원문 링크](https://www.linkedin.com/pulse/beers-diapers-spurious-correlations-davide-barbieri/)
+[^15]: Chris Anderson, *"The End of Theory: The Data Deluge Makes the Scientific Method Obsolete"*, Wired (2008.06.23).
+[^16]: Massimo Pigliucci, *"The end of theory in science?"*, EMBO Reports, 2009 Jun; 10(6):534.
+[^17]: J. H. Baron, *"Sailors' scurvy before and after James Lind - a reassessment"*, Nutrition Reviews, 2009 Jun; 67(6):315–332.
