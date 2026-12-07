@@ -83,7 +83,7 @@ export function buildPostMarkdown(post: PostEntry, siteUrl: string): string {
   lines.push('', '---', '', stripMdxImports(post.body));
 
   if (data.faq.length > 0) {
-    lines.push('', '## FAQ', '');
+    lines.push('', '## Q&A 질문과 답변', '');
     for (const item of data.faq) {
       lines.push(`### ${item.question}`, '', item.answer, '');
     }
