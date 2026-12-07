@@ -58,6 +58,13 @@ a:hover {
   text-underline-offset: 3px;
 }
 
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
 .container {
   width: 100%;
   max-width: 1040px;
@@ -482,6 +489,18 @@ main {
 .prose {
   font-size: 1.02rem;
   line-height: 1.78;
+  overflow-wrap: break-word;
+}
+
+.prose img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1.35rem auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .prose h2 {
@@ -707,6 +726,15 @@ main {
 
   .post-card h2 {
     font-size: 1.06rem;
+  }
+
+  .prose {
+    font-size: 0.97rem;
+  }
+
+  .prose img {
+    margin: 1rem auto;
+    border-radius: 8px;
   }
 
   .prose table {
