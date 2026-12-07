@@ -494,7 +494,7 @@ main {
 
 .prose img {
   display: block;
-  width: 100%;
+  width: auto;
   max-width: 100%;
   height: auto;
   margin: 1.35rem auto;
