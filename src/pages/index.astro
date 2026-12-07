@@ -13,8 +13,7 @@ const jsonLd = buildWebSiteJsonLd(siteUrl);
 <BaseLayout jsonLd={jsonLd}>
   <div class="container">
     <section class="hero">
-      <span class="hero-eyebrow">GEO &amp; Search Architecture Research</span>
-      <h1>{SITE.title}</h1>
+      <h1 class="sr-only">{SITE.title}</h1>
       <p>{SITE.description}</p>
     </section>
 
