@@ -6,7 +6,9 @@ interface Props {
 }
 
 const { headings } = Astro.props;
-const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const tocHeadings = headings.filter(
+  (h) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label'
+);
 ---
 
 {tocHeadings.length >= 4 && (
